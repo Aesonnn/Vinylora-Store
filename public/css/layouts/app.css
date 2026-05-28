@@ -1,0 +1,323 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: Arial, sans-serif !important;
+}
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-container {
+    flex: 1;
+    width: 100%;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #F7F9FA;
+    border-top: 1px solid #e1e1e1;
+    width: 100%;
+}
+
+.footer p {
+    margin: 0;
+    color: #575757;
+    font-size: 12px;
+}
+
+.footer a {
+    color: #575757;
+    text-decoration: none;
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+.header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    width: 200px;
+    margin-right: 20px;
+}
+
+.left-nav, .right-nav {
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0px;
+    background-color: white;
+}
+
+.left-nav .button-container {
+    display: flex;
+    gap: 0px;
+    margin-left: 10px;
+    transition: opacity 0.3s ease-in-out;
+    visibility: visible;
+}
+
+.left-nav input[type=text] {
+    float: left;
+    padding: 16px;
+    border: none;
+    margin-right: 10px;
+    font-size: 17px;
+    width: 400px;
+    outline: 1px solid black;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.left-nav input[type=text]:focus {
+    outline: 2px solid #296ec2;
+}
+
+.left-nav button, .right-nav button {
+    float: left;
+    display: block;
+    color: black;
+    text-align: center;
+    padding: 0px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    height: 100%;
+    line-height: 70px;
+    background-color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.left-nav button:hover, .left-nav button.active, .right-nav button:hover, .right-nav button.active {
+    background-color: #173e6e;
+    color: white;
+}
+
+.right-nav form {
+    margin: 0;
+}
+
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+#search-results {
+    position: absolute;
+    top: 62px;
+    width: 400px;
+    background: white;
+    outline: 1px solid black;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#search-results .dropdown-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease-in-out;
+}
+
+#search-results .dropdown-item:hover {
+    background: #f0f0f0;
+}
+
+#search-results .dropdown-item:last-child {
+    border-bottom: none;
+}
+
+#search-results .dropdown-cover {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+#search-results .dropdown-info {
+    display: flex;
+    flex-direction: column;
+}
+
+#search-results .dropdown-artist {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#search-results .dropdown-title {
+    font-size: 14px;
+    color: #666;
+}
+
+.mobile-nav, .mobile-drawer {
+    display: none;
+}
+
+.mobile-drawer-content {
+    display: none;
+    position: relative;
+    width: 100%;
+    background: white;
+    outline: 1px solid black;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-drawer-content button {
+    display: none;
+    width: 100%;
+    height: 50px;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 17px;
+    color: black;
+    background-color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-drawer-content button:hover {
+    background-color: #173e6e;
+    color: white;
+}
+
+.cart-icon{
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+}
+
+.cart-icon-container, .cart-icon-container-hover {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: background-color 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+}
+
+.cart-icon-container-hover {
+    display: none;
+}
+
+.cart-class:hover .cart-icon-container {
+    display: none;
+}
+
+.cart-class:hover .cart-icon-container-hover {
+    display: flex;
+    background-color: #173e6e;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #dc3545;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.cart-badge:empty {
+    display: none;
+}
+
+.right-nav .avatar-btn {
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    cursor: pointer; 
+    height: 70px; 
+}
+
+
+.user-avatar{
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: white;
+}
+
+@media (max-width: 1125px) {
+    .mobile-drawer {
+        display: flex;
+    }
+
+    .mobile-icon-container {
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: transparent;
+        transition: background-color 0.3s ease-in-out;
+        cursor: pointer;
+    }
+
+    .mobile-icon-container:hover {
+        background-color: #173e6e;
+    }
+
+    .mobile-icon {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+    }
+
+    .left-nav .button-container {
+        display: none;
+    }
+
+    .left-nav{
+        width: 400px;
+    }
+    .left-nav input[type=text] {
+        width: 100%;
+    }
+
+    .mobile-drawer-content button {
+        display: block;
+    }
+}
